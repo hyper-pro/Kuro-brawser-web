@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuro (クロ) — The Undetectable Ghost Ad-Blocker Browser</title>
+  <meta name="description" content="Kuro (クロ) is the ultra-fast anime-styled Windows & Android browser featuring the undetectable Ghost 200 OK ad-blocker, click-anywhere popunder protection, and streaming-safe playback." />
+  <meta name="theme-color" content="#060812" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Sakura Canvas & Grid -->
+  <canvas id="sakuraCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-pink" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <a href="#top" class="brand">
+        <img src="./assets/icon.png" alt="Kuro Logo" class="brand-icon" width="34" height="34" />
+        <span class="brand-text">
+          <strong>KURO</strong>
+          <span class="jp-pill">クロ</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#stealth-lab">Ghost Engine</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle Midnight / Sakura Theme" aria-label="Toggle theme">
+          <span id="themeIcon">🌸</span>
+        </button>
+        <a href="#download" class="btn btn-nav">
+          Download
+        </a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#features">Features</a>
+      <a href="#stealth-lab">Ghost Engine</a>
+      <a href="#compare">Compare</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <div class="mobile-drawer-cta">
+        <a href="https://drive.usercontent.google.com/download?id=1YAoWQljXoytrUR7uSN_NnzzHsNXB7DZX&amp;export=download" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Portable (.exe)</a>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1z2dq_cFKQZnEuX3xQAcuC-NTSuUmYgop" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Setup (.exe)</a>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1TU7qgqgc2sTpnrXIgC_497genLkyXi_g" target="_blank" rel="noopener noreferrer" class="btn btn-sakura btn-full">Android APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-backdrop" style="background-image: url('./assets/backdrop.jpg');" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span class="mono">クロ · V1.0 RELEASE · WINDOWS &amp; ANDROID</span>
+          </div>
+
+          <h1 class="hero-title">
+            Browse Like a <span class="grad-text">Ghost.</span><br />
+            Zero Ads. Zero Detection.
+          </h1>
+
+          <p class="hero-subtitle">
+            An ultra-fast, anime-crafted browser engineered with <strong>Ghost 200 OK</strong> stealth spoofing.
+            Anti-adblock walls never see it. Popunders die silently. Anime &amp; movie streams play effortlessly.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://drive.usercontent.google.com/download?id=1YAoWQljXoytrUR7uSN_NnzzHsNXB7DZX&amp;export=download" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 4.5 10.5 3.3v8.2H2V4.5Zm9.7-1.4L22 1.6v9.9H11.7V3.1ZM2 12.6h8.5v8.2L2 19.6v-7Zm9.7 0H22v9.9l-10.3-1.5v-8.4Z"/>
+              </svg>
+              <span>
+                <strong>Windows Portable</strong>
+                <small>Kuro-Portable.exe · No Install</small>
+              </span>
+            </a>
+
+            <a href="https://drive.google.com/uc?export=download&amp;id=1z2dq_cFKQZnEuX3xQAcuC-NTSuUmYgop" target="_blank" rel="noopener noreferrer" class="btn btn-lg" style="background:rgba(16,21,42,0.85);color:#f1f5f9;border-color:rgba(34,211,238,0.45);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span>
+                <strong>Windows Setup</strong>
+                <small>Kuro-Setup.exe · Installer</small>
+              </span>
+            </a>
+
+            <a href="https://drive.google.com/uc?export=download&amp;id=1TU7qgqgc2sTpnrXIgC_497genLkyXi_g" target="_blank" rel="noopener noreferrer" class="btn btn-sakura btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.18-.68.5.5 0 0 0-.68.18l-1.87 3.23A11.3 11.3 0 0 0 12 8c-1.68 0-3.28.37-4.71 1.03L5.42 5.8a.5.5 0 0 0-.68-.18.5.5 0 0 0-.18.68l1.84 3.18A9.85 9.85 0 0 0 2 17.5h20a9.85 9.85 0 0 0-4.4-8.02ZM8.5 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
+              </svg>
+              <span>
+                <strong>Download for Android</strong>
+                <small>APK · Mobile Edition</small>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>✓ Bundled Chromium</span>
+            <span>✓ No WebView2 or VC++ Needed</span>
+            <span>✓ Offline-Ready Fonts &amp; UI</span>
+            <span>✓ Optional Cloud Sync</span>
+          </div>
+        </div>
+
+        <div class="hero-orb-stage reveal">
+          <div class="orb-ring ring-outer" aria-hidden="true"></div>
+          <div class="orb-ring ring-inner" aria-hidden="true"></div>
+          <div class="orb-glow" aria-hidden="true"></div>
+          <img src="./assets/icon.png" alt="Kuro Browser Orb Icon" class="hero-orb" id="heroOrb" width="280" height="280" />
+          <div class="float-chip chip-1 mono">
+            <span class="chip-dot cyan"></span> HTTP 200 OK · SPOOFED
+          </div>
+          <div class="float-chip chip-2 mono">
+            <span class="chip-dot pink"></span> POPUNDER DENIED
+          </div>
+          <div class="float-chip chip-3 mono">
+            <span class="chip-dot green"></span> UNDETECTED 100%
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE KURO BROWSER MOCKUP -->
+      <div class="container mockup-wrap reveal">
+        <div class="browser-mockup">
+          <div class="bm-tabbar">
+            <div class="bm-brand">
+              <img src="./assets/icon.png" alt="" width="16" height="16" />
+            </div>
+            <div class="bm-tab active">
+              <span class="bm-kanji">ク</span>
+              <span>New Tab — クロ Kuro</span>
+            </div>
+            <div class="bm-tab">
+              <span class="bm-dot-sm"></span>
+              <span>Ghost Shield — シールド</span>
+            </div>
+            <div class="bm-tab">
+              <span class="bm-dot-sm pink"></span>
+              <span>Stealth Lab — 実験室</span>
+            </div>
+            <div class="bm-win-controls" aria-hidden="true">
+              <span>─</span><span>□</span><span>✕</span>
+            </div>
+          </div>
+
+          <div class="bm-navbar">
+            <div class="bm-nav-btns" aria-hidden="true">
+              <span>‹</span><span>›</span><span>↻</span><span>⌂</span>
+            </div>
+            <div class="bm-omnibox">
+              <span class="lock-icon">🔒</span>
+              <span class="mono">kuro://newtab</span>
+              <span class="omni-badge">GHOST</span>
+            </div>
+            <div class="bm-right-btns">
+              <span class="bm-shield-pill mono">🛡 <strong id="mockBlocked">284</strong></span>
+              <span class="bm-avatar">K</span>
+            </div>
+          </div>
+
+          <div class="bm-viewport" style="background-image: url('./assets/backdrop.jpg');">
+            <div class="bm-overlay"></div>
+            <div class="bm-top-chips">
+              <span class="bm-chip">👤 Sync Off (Optional)</span>
+              <span class="bm-chip pink">🔑 Passwords</span>
+              <span class="bm-chip cyan ml-auto">● <strong id="mockGhostedToday">284</strong> Ghosted Today</span>
+            </div>
+
+            <div class="bm-center">
+              <div class="bm-clock">
+                <span id="mockClockTime">12:48</span>
+                <small id="mockClockPeriod">PM</small>
+              </div>
+              <div class="bm-date">KURO · クロ · MIDNIGHT EDITION</div>
+              <div class="bm-search">
+                <span>🔍</span>
+                <span>Search with Google or enter address…</span>
+                <span class="bm-mode-tag mono">GHOST</span>
+              </div>
+              <div class="bm-dock">
+                <div class="bm-tile"><span class="t-ico c1">G</span><small>Google</small></div>
+                <div class="bm-tile"><span class="t-ico c2">Y</span><small>YouTube</small></div>
+                <div class="bm-tile"><span class="t-ico c3">GH</span><small>GitHub</small></div>
+                <div class="bm-tile"><span class="t-ico c4">R</span><small>Reddit</small></div>
+                <div class="bm-tile"><span class="t-ico c1">盾</span><small>Shield</small></div>
+                <div class="bm-tile"><span class="t-ico c2">試</span><small>Lab</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num grad-text">138+</div>
+          <div class="stat-label">Built-in Ad &amp; Rotating Rules</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-num cyan-text">200 OK</div>
+          <div class="stat-label">Synthetic Ghost Stub Responses</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-num pink-text">5 Layers</div>
+          <div class="stat-label">Cloaked Anti-Detection Defense</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-num green-text">0 Deps</div>
+          <div class="stat-label">Runs on Fresh Windows 10/11</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE GHOST 200 OK STEALTH LAB SIMULATOR -->
+    <section id="stealth-lab" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="jp-eyebrow mono">実験室 · INTERACTIVE STEALTH DEMO</span>
+          <h2>Why Anti-Adblockers <span class="grad-text">Can't See Kuro</span></h2>
+          <p>
+            Normal ad-blockers drop requests with <code>ERR_BLOCKED_BY_CLIENT</code> — websites immediately scream
+            <em>"Disable your ad blocker!"</em> Kuro returns valid in-memory <strong>HTTP 200 OK</strong> stubs with
+            <code>[native code]</code> cloaking. Try both modes below.
+          </p>
+        </div>
+
+        <div class="lab-card reveal">
+          <div class="lab-toolbar">
+            <div class="mode-switch" role="tablist" aria-label="Ad-blocker mode">
+              <button class="mode-btn active" data-mode="ghost" id="simGhostBtn">GHOST STEALTH (200 OK)</button>
+              <button class="mode-btn" data-mode="standard" id="simStdBtn">STANDARD BLOCK (CANCEL)</button>
+            </div>
+            <div class="lab-right">
+              <div class="score-pill">
+                <span class="mono" id="simScore">100%</span>
+                <small id="simScoreLabel">UNDETECTED</small>
+              </div>
+              <button class="btn btn-primary btn-sm" id="runSimBtn">Run Audit</button>
+            </div>
+          </div>
+
+          <div class="lab-grid" id="simGrid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO GRID -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="jp-eyebrow mono">機能 · BUILT LIKE A FLAGSHIP</span>
+          <h2>Engineered for Speed, <span class="grad-text">Silence &amp; Anime Style</span></h2>
+          <p>Every detail inside Kuro (クロ) is tuned for effortless streaming, clean privacy, and instant startup.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <span class="card-jp mono">ステルス · GHOST ENGINE</span>
+            <h3>Undetectable Ghost 200 OK Spoofing</h3>
+            <p>
+              Pre-compiled O(1) exact-host matcher intercepts Google Ads, GPT, IMA, Taboola, Outbrain, Admiral,
+              FundingChoices, and BlockAdBlock — serving empty <strong>VAST 3.0 XML</strong>, 43-byte transparent GIFs,
+              and no-op JS stubs with dynamic CORS headers.
+            </p>
+            <div class="code-chip mono">
+              &lt;VAST version="3.0"&gt;&lt;/VAST&gt; · canRunAds = true · [native code]
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <span class="card-jp mono pink">ポップアップ · ANTI-REDIRECT</span>
+            <h3>Click-Anywhere Popunder Killer</h3>
+            <p>
+              Silently eliminates Monetag, Adsterra, and PropellerAds rotating domains, fake <em>"1 step left"</em>
+              vignettes, detached <code>&lt;a target="_blank"&gt;</code> traps, and invisible click-hijack overlays —
+              while keeping OAuth logins safe.
+            </p>
+          </article>
+
+          <article class="bento-card reveal">
+            <span class="card-jp mono cyan">動画安全 · STREAMING SAFE</span>
+            <h3>Zero Broken Video Players</h3>
+            <p>
+              Fast-path allowlist bypasses <code>.m3u8</code>, <code>.mpd</code>, <code>.ts</code>, <code>.mp4</code>,
+              <code>.vtt</code>, <code>.srt</code>, <code>.ass</code>, <code>hls.js</code>, <code>jwplayer</code>, and
+              <code>plyr</code> — plus one-tap <strong>Movie Player Safe Mode</strong> per site.
+            </p>
+          </article>
+
+          <article class="bento-card reveal">
+            <span class="card-jp mono lav">高速 · TURBO RUNTIME</span>
+            <h3>Bundled Chromium + Speed Flags</h3>
+            <p>
+              Ships with QUIC, parallel downloading, GPU rasterization, debounced atomic JSON storage, and persistent
+              portable unpacking. Runs directly on fresh Windows 10/11 PCs with zero installs.
+            </p>
+          </article>
+
+          <article class="bento-card bento-wide reveal">
+            <span class="card-jp mono pink">同期 · OPTIONAL CLOUD SYNC</span>
+            <h3>Sync Shortcuts, Bookmarks &amp; Rules When You Want</h3>
+            <p>
+              100% private and local-only by default — zero mandatory sign-in. Optionally connect your Google account
+              via Firebase to sync your New Tab shortcuts, bookmarks, history, per-site profiles, and custom filter
+              rules across devices.
+            </p>
+            <div class="tag-row">
+              <span>Google OAuth PKCE</span>
+              <span>Passwords Shortcut</span>
+              <span>Private Window</span>
+              <span>Custom Rules JSON</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <span class="card-jp mono cyan">美学 · MIDNIGHT ANIME</span>
+            <h3>Dual Themes &amp; Sakura Ambience</h3>
+            <p>
+              Switch between <strong>Midnight Anime Dark</strong> and <strong>Sakura Light</strong>, toggle GPU-friendly
+              drifting sakura petals, adjust backdrop blur, or activate distraction-free <strong>Zen Toolbar</strong>
+              mode (<code>Ctrl+Shift+H</code>).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="jp-eyebrow mono">比較 · SEE THE DIFFERENCE</span>
+          <h2>Kuro vs. <span class="grad-text">Everything Else</span></h2>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-kuro">Kuro (クロ) Ghost</th>
+                <th>Standard Ad-Blockers</th>
+                <th>Regular Browsers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Blocks Ads &amp; Trackers</td>
+                <td class="col-kuro yes">✓ 138+ Rules + Heuristics</td>
+                <td class="yes">✓ Yes</td>
+                <td class="no">✕ No</td>
+              </tr>
+              <tr>
+                <td>Bypasses Anti-Adblock Detection</td>
+                <td class="col-kuro yes">✓ HTTP 200 OK Spoofing</td>
+                <td class="warn">△ ERR_BLOCKED_BY_CLIENT</td>
+                <td class="no">✕ Shows Ads</td>
+              </tr>
+              <tr>
+                <td>Stops Click-Anywhere Popunders</td>
+                <td class="col-kuro yes">✓ Multi-Layer Shield</td>
+                <td class="warn">△ Partial</td>
+                <td class="no">✕ Vulnerable</td>
+              </tr>
+              <tr>
+                <td>Skips VAST Pre-Roll Video Ads</td>
+                <td class="col-kuro yes">✓ Empty VAST 3.0 XML</td>
+                <td class="warn">△ Often Breaks Player</td>
+                <td class="no">✕ Unskippable Ads</td>
+              </tr>
+              <tr>
+                <td>Zero-Install Portable Windows .exe</td>
+                <td class="col-kuro yes">✓ Built-In</td>
+                <td class="no">✕ Extension Required</td>
+                <td class="no">✕ Full Install Only</td>
+              </tr>
+              <tr>
+                <td>Built-In Live Stealth Test Lab</td>
+                <td class="col-kuro yes">✓ kuro://lab</td>
+                <td class="no">✕ None</td>
+                <td class="no">✕ None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD ARENA -->
+    <section id="download" class="section download-section">
+      <div class="container">
+        <div class="download-arena reveal">
+          <div class="da-bg" style="background-image: url('./assets/backdrop.jpg');" aria-hidden="true"></div>
+          <div class="da-overlay" aria-hidden="true"></div>
+
+          <div class="da-content">
+            <img src="./assets/icon.png" alt="Kuro" class="da-icon" width="76" height="76" />
+            <span class="jp-eyebrow mono">ダウンロード · READY FOR LAUNCH</span>
+            <h2>Get <span class="grad-text">Kuro (クロ)</span> Free</h2>
+            <p>Choose your platform below. Zero sign-in required. Instant launch out of the box.</p>
+
+            <div class="da-cards">
+              <div class="dl-card">
+                <div class="dl-badge cyan mono">DESKTOP · WINDOWS 10 / 11</div>
+                <h3>Kuro for Windows (x64)</h3>
+                <p>Choose <strong>Portable</strong> (double-click &amp; run) or <strong>Setup Installer</strong> with bundled Chromium runtime.</p>
+                <a href="https://drive.usercontent.google.com/download?id=1YAoWQljXoytrUR7uSN_NnzzHsNXB7DZX&amp;export=download" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                  Download Portable (.exe)
+                </a>
+                <a href="https://drive.google.com/uc?export=download&amp;id=1z2dq_cFKQZnEuX3xQAcuC-NTSuUmYgop" target="_blank" rel="noopener noreferrer" class="btn btn-full" style="background:rgba(255,255,255,0.08);color:#f1f5f9;border-color:rgba(34,211,238,0.4);">
+                  Download Setup Installer (.exe)
+                </a>
+                <div class="dl-foot mono">Zero WebView2 · Zero VC++ · Offline Ready</div>
+              </div>
+
+              <div class="dl-card sakura-card">
+                <div class="dl-badge pink mono">MOBILE · ANDROID</div>
+                <h3>Kuro for Android</h3>
+                <p>Take the undetectable <strong>Ghost Ad-Blocker</strong> anywhere on your phone with smooth anime streaming and popup blocking.</p>
+                <a href="https://drive.google.com/uc?export=download&amp;id=1TU7qgqgc2sTpnrXIgC_497genLkyXi_g" target="_blank" rel="noopener noreferrer" class="btn btn-sakura btn-full">
+                  Download Android (.apk)
+                </a>
+                <div class="dl-foot mono">Fast · Lightweight · Popunder Shield</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="jp-eyebrow mono">質問 · FREQUENTLY ASKED</span>
+          <h2>Quick <span class="grad-text">Answers</span></h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Does Kuro work on a brand-new Windows 10/11 PC?</summary>
+            <p>Yes! Kuro bundles its own Chromium runtime, Node.js, fonts, and artwork directly inside the executable. You don't need Chrome, Edge WebView2, Python, Java, or VC++ Redistributables.</p>
+          </details>
+          <details>
+            <summary>Do I have to sign in with Google to use Kuro?</summary>
+            <p>Not at all. Sign-in is 100% optional. Kuro runs completely locally out of the box. You can optionally connect your Firebase / Google account in <code>kuro://rules</code> to sync shortcuts, bookmarks, history, and custom filter rules.</p>
+          </details>
+          <details>
+            <summary>Will Ghost Stealth break my movie or anime video players?</summary>
+            <p>No. Kuro has a strict fast-path allowlist for <code>.m3u8</code>, <code>.mpd</code>, <code>.ts</code>, <code>.mp4</code>, subtitles (<code>.vtt</code>, <code>.srt</code>, <code>.ass</code>), and player engines (<code>hls.js</code>, <code>jwplayer</code>, <code>plyr</code>). You can also enable one-tap Movie Player Safe Mode per site.</p>
+          </details>
+          <details>
+            <summary>Can I access my Google Password Manager inside Kuro?</summary>
+            <p>Yes! Kuro includes one-click shortcuts to <code>passwords.google.com</code> from the New Tab bar, Profile popover, and Menu so you can view and copy your saved passwords anytime.</p>
+          </details>
+          <details>
+            <summary>Where do I download Windows and Android versions?</summary>
+            <p>
+              Windows Portable: <a href="https://drive.usercontent.google.com/download?id=1YAoWQljXoytrUR7uSN_NnzzHsNXB7DZX&amp;export=download" target="_blank" rel="noopener noreferrer">Kuro-Portable.exe</a> ·
+              Windows Setup: <a href="https://drive.google.com/uc?export=download&amp;id=1z2dq_cFKQZnEuX3xQAcuC-NTSuUmYgop" target="_blank" rel="noopener noreferrer">Kuro-Setup.exe</a> ·
+              Android Mobile: <a href="https://drive.google.com/uc?export=download&amp;id=1TU7qgqgc2sTpnrXIgC_497genLkyXi_g" target="_blank" rel="noopener noreferrer">Kuro APK</a>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-watermark" aria-hidden="true">クロ</div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="./assets/icon.png" alt="Kuro" width="32" height="32" class="brand-icon" />
+          <span class="brand-text"><strong>KURO</strong> <span class="jp-pill">クロ</span></span>
+        </div>
+        <p>Undetectable Ghost 200 OK web browser for Windows &amp; Android. Fast, private, and unmistakably anime.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Download</h4>
+          <a href="https://drive.usercontent.google.com/download?id=1YAoWQljXoytrUR7uSN_NnzzHsNXB7DZX&amp;export=download" target="_blank" rel="noopener noreferrer">Windows Portable (.exe)</a>
+          <a href="https://drive.google.com/uc?export=download&amp;id=1z2dq_cFKQZnEuX3xQAcuC-NTSuUmYgop" target="_blank" rel="noopener noreferrer">Windows Setup (.exe)</a>
+          <a href="https://drive.google.com/uc?export=download&amp;id=1TU7qgqgc2sTpnrXIgC_497genLkyXi_g" target="_blank" rel="noopener noreferrer">Android (.apk)</a>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#features">Features</a>
+          <a href="#stealth-lab">Ghost Engine</a>
+          <a href="#compare">Compare</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Kuro Browser (クロ). Built for speed &amp; stealth.</span>
+      <span class="mono">GHOST · 200 OK · UNDETECTED</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
